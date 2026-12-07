@@ -1,4 +1,3 @@
-app_code = """
 import streamlit as st
 import matplotlib.pyplot as plt
 import numpy as np
@@ -41,12 +40,10 @@ ax.add_patch(worek)
 # Wiązanie worka
 ax.plot([3.2, 3.6], [4.5, 4.6], color='#CD853F', linewidth=4, zorder=3)
 
-# Prezenty wysypujące się z worka (uzależnione od suwaka grzeczności)
-# Im większa grzeczność, tym więcej prezentów wokół worka
+# Prezenty wysypujące się z worka
 liczba_prezentow = int(grzecznosc / 10)
 np.random.seed(24)
 for _ in range(liczba_prezentow):
-    # Losowa pozycja w pobliżu worka
     px = np.random.uniform(1.8, 4.2)
     py = np.random.uniform(1.5, 3.8)
     rozmiar = np.random.uniform(0.2, 0.4)
@@ -62,8 +59,8 @@ brzuch = plt.Circle((5, 2.5), 1.5, color=kolor_ubrania, zorder=3)
 ax.add_patch(brzuch)
 
 # Płaszcz łączący
-gora_płaszcza = plt.Polygon([[4.2, 2.5], [5.8, 2.5], [5, 4.0]], color=kolor_ubrania, zorder=3)
-ax.add_patch(gora_płaszcza)
+gora_plaszcza = plt.Polygon([[4.2, 2.5], [5.8, 2.5], [5, 4.0]], color=kolor_ubrania, zorder=3)
+ax.add_patch(gora_plaszcza)
 
 # Pas i klamra
 ax.plot([3.6, 6.4], [2.2, 2.2], color='black', linewidth=14, zorder=4)
@@ -74,7 +71,7 @@ ax.add_patch(klamra)
 twarz = plt.Circle((5, 4.3), 0.6, color='#FFD39B', zorder=4)
 ax.add_patch(twarz)
 
-# Broda (kolor dostosowywany przez użytkownika)
+# Broda
 broda_lewa = plt.Circle((4.6, 3.8), 0.45, color=kolor_brody, zorder=5)
 broda_prawa = plt.Circle((5.4, 3.8), 0.45, color=kolor_brody, zorder=5)
 broda_srodek = plt.Circle((5.0, 3.5), 0.55, color=kolor_brody, zorder=5)
@@ -138,5 +135,3 @@ elif grzecznosc > 50:
     st.info(f"Dobra robota! Wynik {grzecznosc}% gwarantuje worek pełen niespodzianek! 🎁")
 else:
     st.warning("Postaraj się bardziej w przyszłym roku! Mikołaj zostawił tylko symboliczny upominek. 🪵")
-"""
-print("Kod aplikacji Streamlit wygenerowany i gotowy do skopiowania.")
